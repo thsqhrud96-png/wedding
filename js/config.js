@@ -44,8 +44,8 @@ window.WEDDING = {
     ],
     bride: [
       { role: "신부", name: "손보경", bank: "", number: "" },
-      { role: "아버지", name: "손도영", bank: "", number: "" },
-      { role: "어머니", name: "함계춘", bank: "", number: "" },
+      { role: "아버지", name: "손도영", bank: "국민", number: "919302-01-133887" },
+      { role: "어머니", name: "함계춘", bank: "신한", number: "110-140-613039" },
     ],
   },
   // 카카오페이 송금 링크 (각 계좌에 kakaopay: "https://qr.kakaopay.com/..." 추가하면 버튼 생김)
