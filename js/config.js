@@ -43,7 +43,7 @@ window.WEDDING = {
       { role: "어머니", name: "전용숙", bank: "농협", number: "302-1350-5878-51" },
     ],
     bride: [
-      { role: "신부", name: "손보경", bank: "", number: "" },
+      { role: "신부", name: "손보경", bank: "신한", number: "816-12-002738" },
       { role: "아버지", name: "손도영", bank: "국민", number: "919302-01-133887" },
       { role: "어머니", name: "함계춘", bank: "신한", number: "110-140-613039" },
     ],
