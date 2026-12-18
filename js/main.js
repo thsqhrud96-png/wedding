@@ -54,24 +54,26 @@
   }
   var dayName = DAYS[wedding.getDay()];
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  $("#coverDate").textContent = D.year + " · " + pad(D.month) + " · " + pad(D.day);
-  $(".cover-day").textContent = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"][wedding.getDay()];
   var dateKo = D.year + "년 " + D.month + "월 " + D.day + "일 " + dayName + "요일 " + ampm(D.hour, D.minute);
-  $("#coverInfo").innerHTML = dateKo + "<br>" + C.venue.name + " " + C.venue.hall;
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAYEN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  $("#collageDate").textContent = DAYEN[wedding.getDay()] + ", " + D.day + " " + MON[D.month - 1] + ", " + D.year;
+  $("#rsvpDate").textContent = D.month + " / " + D.day;
+  $("#rsvpInfo").innerHTML = D.year + "년 " + D.month + "월 " + D.day + "일 " + dayName + "요일 " + ampm(D.hour, D.minute) + "<br>" + C.venue.name + " " + C.venue.hall;
 
   /* ---------- 혼주 ---------- */
   function parentLine(p, child) {
-    return '<p>' + p.father + ' · ' + p.mother + '<span class="rel">의 ' + p.relation + '</span><b>' + child + '</b></p>';
+    return '<p><span class="pn">' + p.father + ' · ' + p.mother + '</span><span class="rel">의 ' + p.relation + '</span><b>' + child + '</b></p>';
   }
   $("#parents").innerHTML = parentLine(C.groomParents, C.groom.first) + parentLine(C.brideParents, C.bride.first);
 
   /* ---------- 달력 + D-day ---------- */
   (function () {
-    $("#calHead").textContent = D.year + "년 " + D.month + "월 " + D.day + "일 " + dayName + "요일 " + ampm(D.hour, D.minute);
+    $("#calHead").innerHTML = '<p class="big">' + MON[D.month - 1] + " " + D.day + ", " + D.year + '</p><p class="sub">' + dayName + "요일 " + ampm(D.hour, D.minute) + "</p>";
     var first = new Date(D.year, D.month - 1, 1).getDay();
     var last = new Date(D.year, D.month, 0).getDate();
     var h = "<table><thead><tr>";
-    ["S", "M", "T", "W", "T", "F", "S"].forEach(function (d, i) { h += "<th" + (i === 0 ? ' class="sun"' : "") + ">" + d + "</th>"; });
+    DAYS.forEach(function (d, i) { h += "<th" + (i === 0 ? ' class="sun"' : "") + ">" + d + "</th>"; });
     h += "</tr></thead><tbody><tr>";
     for (var i = 0; i < first; i++) h += "<td></td>";
     for (var d = 1; d <= last; d++) {
@@ -79,6 +81,7 @@
       if (col === 0 && d !== 1) h += "</tr><tr>";
       var cls = [];
       if (col === 0) cls.push("sun");
+      if (col === 6) cls.push("sat");
       if (d === D.day) cls.push("day-on");
       h += '<td class="' + cls.join(" ") + '"><span>' + d + "</span></td>";
     }
@@ -96,29 +99,39 @@
       else msg = C.groom.first + " <em>♥</em> " + C.bride.first + "의 결혼식이 <em>" + (-days) + "일</em> 지났습니다.";
       var s = Math.max(0, Math.floor(diff / 1000));
       var parts = [[Math.floor(s / 86400), "DAYS"], [Math.floor(s / 3600) % 24, "HOUR"], [Math.floor(s / 60) % 60, "MIN"], [s % 60, "SEC"]];
-      $("#dday").innerHTML = '<div class="count">' + parts.map(function (p) { return "<div><b>" + p[0] + "</b><small>" + p[1] + "</small></div>"; }).join("") + "</div><p>" + msg + "</p>";
+      $("#dday").innerHTML = '<div class="count">' + parts.map(function (p) { return "<div><small>" + p[1] + "</small><b>" + pad(p[0]) + "</b></div>"; }).join('<i>:</i>') + "</div><p>" + msg + "</p>";
     }
     tick(); setInterval(tick, 1000);
   })();
 
   /* ---------- 갤러리 + 라이트박스 ---------- */
   (function () {
-    var n = C.galleryCount, SHOW = 9, g = $("#gallery"), h = "";
-    for (var i = 1; i <= n; i++) {
-      var id = pad(i);
-      h += '<button data-i="' + (i - 1) + '"' + (i > SHOW ? ' class="hidden"' : "") + '><img src="images/gallery/' + id + '_t.webp" loading="lazy" decoding="async" alt="사진 ' + i + '"></button>';
+    var n = C.galleryCount, car = $("#carousel"), h = "", idx = 0;
+    for (var i = 1; i <= n; i++)
+      h += '<button class="card" data-i="' + (i - 1) + '"><img src="images/gallery/' + pad(i) + '_t.webp" loading="lazy" decoding="async" alt="사진 ' + i + '"></button>';
+    car.innerHTML = h;
+    var cards = $$(".card", car);
+    function place() {
+      cards.forEach(function (c, k) {
+        var o = k - idx;
+        if (o > n / 2) o -= n; if (o < -n / 2) o += n;
+        var a = Math.abs(o);
+        c.style.transform = "translateX(" + (o * 62) + "%) scale(" + (a ? 0.78 : 1) + ")";
+        c.style.zIndex = 10 - a; c.style.opacity = a > 1 ? 0 : 1;
+        c.classList.toggle("cur", a === 0);
+        c.style.pointerEvents = a > 1 ? "none" : "";
+      });
+      $("#carCount").textContent = (idx + 1) + " / " + n;
     }
-    g.innerHTML = h;
-    var more = $("#galleryMore");
-    if (n <= SHOW) more.style.display = "none";
-    more.addEventListener("click", function () {
-      var open = more.dataset.open === "1";
-      $$(".gallery button", g).forEach(function (b, idx) { if (idx >= SHOW) b.classList.toggle("hidden", open); });
-      more.dataset.open = open ? "" : "1";
-      more.textContent = open ? "사진 더보기" : "접기";
-      if (open) g.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
+    function step(d) { idx = (idx + d + n) % n; place(); }
+    $("#carPrev").addEventListener("click", function () { step(-1); });
+    $("#carNext").addEventListener("click", function () { step(1); });
+    var cx = 0, cdx = 0, cy = 0, moved = false;
+    car.addEventListener("touchstart", function (e) { cx = e.touches[0].clientX; cy = e.touches[0].clientY; cdx = 0; moved = false; }, { passive: true });
+    car.addEventListener("touchmove", function (e) { cdx = e.touches[0].clientX - cx; if (Math.abs(cdx) > 10 && Math.abs(cdx) > Math.abs(e.touches[0].clientY - cy)) moved = true; }, { passive: true });
+    car.addEventListener("touchend", function () { if (moved && Math.abs(cdx) > 40) step(cdx < 0 ? 1 : -1); });
+    place();
+    var g = car;
     var lb = $("#lightbox"), track = $("#lbTrack"), cnt = $("#lbCount"), cur = 0, built = false;
     function load(i) {
       var s = track.children[i]; if (!s) return;
@@ -140,8 +153,12 @@
       }
       lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); lock(); go(i, false);
     }
-    function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); unlock(); }
-    g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) open(+b.dataset.i); });
+    function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); unlock(); idx = cur; place(); }
+    g.addEventListener("click", function (e) {
+      if (moved) { moved = false; return; }
+      var b = e.target.closest(".card"); if (!b) return;
+      var k = +b.dataset.i; if (k !== idx) { idx = k; place(); } else open(k);
+    });
     $(".lb-close").addEventListener("click", close);
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("open")) return;
@@ -201,7 +218,7 @@
         h += '<div class="acc-item"><div><p class="who">' + a.role + " · " + a.name + "</p>";
         if (ready) {
           h += '<p class="num">' + a.bank + " " + a.number + '</p></div><div class="acc-btns">' +
-            '<button data-copy="' + a.bank + " " + a.number + '" data-msg="계좌번호가 복사되었습니다">복사</button>' +
+            '<button data-copy="' + a.bank + " " + a.number + '" data-msg="계좌번호가 복사되었습니다">복사하기</button>' +
             (C.showKakaoPay && a.kakaopay ? '<a class="pay" href="' + a.kakaopay + '" target="_blank" rel="noopener">카카오페이</a>' : "") + "</div>";
         } else h += '<p class="pending">계좌 정보 준비 중</p></div>';
         h += "</div>";
@@ -264,17 +281,18 @@
 
   /* ---------- 방명록 ---------- */
   (function () {
-    var list = $("#gbList"), f = $("#gbForm"), items = [], shown = 5, LS = "gb_preview";
+    var list = $("#gbList"), f = $("#gbForm"), items = [], shown = 3, LS = "gb_preview";
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function render() {
-      if (!items.length) { list.innerHTML = '<li class="empty">첫 번째 축하 메시지를 남겨주세요</li>'; return; }
-      var h = items.slice(0, shown).map(function (it) {
-        return '<li><p><span class="gb-name">' + esc(it.name) + '</span><span class="gb-date">' + esc(it.date || "") + '</span></p><p class="gb-msg">' + esc(it.message) + "</p></li>";
+      if (!items.length) { list.innerHTML = '<li class="empty">남겨진 방명록이 없습니다.<br>첫 번째 축하 메시지를 남겨주세요.</li>'; $("#gbAll").style.display = "none"; return; }
+      list.innerHTML = items.slice(0, shown).map(function (it) {
+        return '<li><p class="gb-msg">' + esc(it.message) + '</p><p class="gb-foot"><span class="gb-name">From. ' + esc(it.name) + '</span><span class="gb-date">' + esc(it.date || "") + "</span></p></li>";
       }).join("");
-      if (items.length > shown) h += '<li class="empty"><button class="btn-line gb-more">더보기 (' + (items.length - shown) + ")</button></li>";
-      list.innerHTML = h;
-      var m = $(".gb-more", list); if (m) m.addEventListener("click", function () { shown += 10; render(); });
+      var all = $("#gbAll");
+      all.style.display = items.length > 3 ? "" : "none";
+      all.firstChild.textContent = shown >= items.length ? "접기 " : "전체 보기 ";
     }
+    $("#gbAll").addEventListener("click", function () { shown = shown >= items.length ? 3 : items.length; render(); });
     function today() { var d = new Date(); return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()); }
     function load() {
       if (!C.sheetApi) { try { items = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) { items = []; } render(); return; }
@@ -289,10 +307,10 @@
       if (!C.sheetApi) {
         it.date = today(); items.unshift(it);
         try { localStorage.setItem(LS, JSON.stringify(items)); } catch (er) {}
-        f.reset(); render(); toast("미리보기: 이 기기에만 저장돼요"); return;
+        f.reset(); closeModal($("#gbModal")); render(); toast("미리보기: 이 기기에만 저장돼요"); return;
       }
       var btn = $("button", f); btn.disabled = true; btn.textContent = "등록 중…";
-      api(it).then(function () { f.reset(); toast("축하 메시지가 등록되었습니다"); load(); })
+      api(it).then(function () { f.reset(); closeModal($("#gbModal")); toast("축하 메시지가 등록되었습니다"); load(); })
         .catch(function () { toast("등록에 실패했어요. 잠시 후 다시 시도해주세요"); })
         .then(function () { btn.disabled = false; btn.textContent = "남기기"; });
     });
@@ -333,6 +351,47 @@
     });
     // 다른 앱으로 전환되면 멈춤
     document.addEventListener("visibilitychange", function () { if (document.hidden && !a.paused) { a.pause(); b.classList.remove("on"); } });
+  })();
+
+  /* ---------- 오프닝 영상 ---------- */
+  (function () {
+    var scenes = $$("#hero .scene"), k = 0, timer, visible = true;
+    function vids(sc) { return $$("video", sc); }
+    function play(sc) { vids(sc).forEach(function (v) { v.muted = true; try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }); }
+    function show(i) {
+      scenes.forEach(function (sc, j) { sc.classList.toggle("on", j === i); if (j !== i) vids(sc).forEach(function (v) { setTimeout(function () { v.pause(); }, 900); }); });
+      play(scenes[i]);
+      // 다음 장면 영상 미리 불러오기
+      vids(scenes[(i + 1) % scenes.length]).forEach(function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } });
+      clearTimeout(timer);
+      timer = setTimeout(function () { if (visible) { k = (k + 1) % scenes.length; show(k); } }, +scenes[i].dataset.dur || 6000);
+    }
+    show(0);
+    // 아이폰 저전력 모드 등 자동재생이 막혔을 때: 첫 터치에 재생
+    var kick = function () { play(scenes[k]); document.removeEventListener("touchstart", kick); };
+    document.addEventListener("touchstart", kick, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible) show(k); else { clearTimeout(timer); vids(scenes[k]).forEach(function (v) { v.pause(); }); }
+    }).observe($("#hero"));
+
+    // 눈 내리는 효과
+    var cv = $("#snow"), ctx = cv.getContext("2d"), flakes = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); window.addEventListener("resize", size);
+    for (var i = 0; i < 70; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + 0.6, s: Math.random() * 0.5 + 0.25, w: Math.random() * Math.PI * 2, o: Math.random() * 0.5 + 0.45 });
+    function frame() {
+      if (visible) {
+        ctx.clearRect(0, 0, W, H);
+        flakes.forEach(function (f) {
+          f.y += f.s; f.w += 0.015; f.x += Math.sin(f.w) * 0.3;
+          if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "rgba(255,255,255," + f.o + ")"; ctx.fill();
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) frame();
   })();
 
   /* ---------- 나타나기 효과 ---------- */
