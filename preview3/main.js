@@ -70,7 +70,8 @@
     function set(t) {
       if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
       btns.forEach(function (b) { b.classList.toggle("on", b.dataset.themeSet === t); });
-      try { localStorage.setItem("theme", t); } catch (e) {}
+      try { localStorage.setItem("theme3", t); } catch (e) {}
+      var mc = document.querySelector("meta[name=theme-color]"); if (mc) mc.content = t === "dark" ? "#121212" : "#ffffff";
     }
     btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.themeSet); }); });
     set(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
@@ -164,15 +165,6 @@
       if ("ontouchstart" in window) return;
       go(cur + (e.clientX > window.innerWidth / 2 ? 1 : -1));
     });
-  })();
-
-  /* ---------- 안내 카드 점 ---------- */
-  (function () {
-    var s = $("#infoStrip"), dots = $$("#infoDots i");
-    s.addEventListener("scroll", function () {
-      var w = s.firstElementChild.offsetWidth + 12, k = Math.round(s.scrollLeft / w);
-      dots.forEach(function (d, j) { d.classList.toggle("on", j === k); });
-    }, { passive: true });
   })();
 
   /* ---------- 계좌 (탭) ---------- */
