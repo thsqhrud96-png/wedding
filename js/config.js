@@ -5,7 +5,7 @@ window.WEDDING = {
   // 예식 일시 (24시간제)
   date: { year: 2027, month: 3, day: 28, hour: 13, minute: 20 },
 
-  groom: { name: "한승규", first: "승규", en: "Seunggyu" },
+  groom: { name: "한승규", first: "승규", en: "Seungkyu" },
   bride: { name: "손보경", first: "보경", en: "Bokyung" },
 
   groomParents: { father: "한병희", mother: "전용숙", relation: "장남" },
