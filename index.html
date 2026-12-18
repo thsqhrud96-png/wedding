@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#2f221a">
 <title>한승규 ♥ 손보경 결혼합니다</title>
 <meta name="description" content="2027년 3월 28일 일요일 오후 1시 20분, 더컨벤션 송파문정 12층 그랜드볼룸">
 
@@ -19,8 +19,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/main.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Lato:wght@400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/main-square.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -28,18 +28,26 @@
 
   <!-- ===== 메인 ===== -->
   <section class="cover">
-    <p class="cover-date en" id="coverDate">2027 · 03 · 28</p>
-    <p class="cover-day en">SUNDAY</p>
-    <div class="cover-photo"><img src="images/main.webp" alt="신랑 신부 사진" width="1000" height="1500" fetchpriority="high"></div>
-    <h1 class="cover-names">한승규<span class="amp">그리고</span>손보경</h1>
-    <p class="cover-info" id="coverInfo">2027년 3월 28일 일요일 오후 1시 20분<br>더컨벤션 송파문정 12층 그랜드볼룸</p>
+    <div class="lace-wrap">
+      <img class="lace-photo" src="images/main-square.webp" alt="신랑 신부 사진" width="900" height="900" fetchpriority="high">
+      <img class="lace-frame" src="images/lace-frame.svg" alt="" aria-hidden="true">
+    </div>
+    <p class="label">WEDDING DAY.</p>
+    <h1 class="cover-names script">Seunggyu <span class="amp">&amp;</span> Bokyung</h1>
+    <p class="cover-info ko-it" id="coverInfo">2027.03.28 일요일 오후 1시 20분<br>더컨벤션 송파문정 12층 그랜드볼룸</p>
+    <p class="cover-ko fade">한승규 · 손보경</p>
+  </section>
+
+  <!-- ===== 초대 ===== -->
+  <section class="sec join band-dark">
+    <h2 class="script join-title fade">Join us<br>for our wedding</h2>
+    <div class="parents fade" id="parents"></div>
   </section>
 
   <!-- ===== 인사말 ===== -->
   <section class="sec greeting">
-    <p class="label en fade">INVITATION</p>
-    <h2 class="title fade">소중한 분들을 초대합니다</h2>
-    <p class="poem fade">
+    <p class="label fade">INVITATION</p>
+    <p class="poem ko-it fade">
       서로 다른 길을 걸어온 두 사람이<br>
       이제 같은 곳을 바라보며<br>
       함께 걸어가려 합니다.<br><br>
@@ -48,14 +56,12 @@
       따뜻한 마음으로 축복해 주신다면<br>
       더없는 기쁨으로 간직하겠습니다.
     </p>
-    <div class="parents fade" id="parents"></div>
     <div class="acc-group fade" id="ctGroom"></div>
     <div class="acc-group fade" id="ctBride"></div>
   </section>
 
   <!-- ===== 달력 ===== -->
   <section class="sec calendar-sec">
-    <p class="label en fade">WEDDING DAY</p>
     <p class="cal-head fade" id="calHead"></p>
     <div class="calendar fade" id="calendar"></div>
     <div class="dday fade" id="dday"></div>
@@ -63,17 +69,14 @@
 
   <!-- ===== 갤러리 ===== -->
   <section class="sec gallery-sec">
-    <p class="label en fade">GALLERY</p>
-    <h2 class="title fade">우리의 순간</h2>
+    <p class="label fade">GALLERY</p>
     <div class="gallery fade" id="gallery"></div>
-    <button class="btn-line more fade" id="galleryMore">사진 더보기</button>
   </section>
 
   <!-- ===== 오시는 길 ===== -->
   <section class="sec location">
-    <p class="label en fade">LOCATION</p>
-    <h2 class="title fade">오시는 길</h2>
-    <p class="venue-name fade">더컨벤션 송파문정 <span>12층 그랜드볼룸</span></p>
+    <p class="label fade">LOCATION</p>
+        <p class="venue-name fade">더컨벤션 송파문정 <span>12층 그랜드볼룸</span></p>
     <p class="venue-addr fade">서울특별시 송파구 송파대로 155 (NH송파농협)
       <button class="copy-mini" data-copy="서울특별시 송파구 송파대로 155">주소 복사</button></p>
     <div class="map fade" id="mapBox"></div>
@@ -84,23 +87,23 @@
     </div>
 
     <dl class="ways fade">
-      <dt>지하철</dt>
+      <dt>[지하철]</dt>
       <dd>8호선 <b>문정역 3번 출구</b> 도보 5분</dd>
-      <dt>버스</dt>
+      <dt>[버스]</dt>
       <dd>
         <p><span class="bus g">일반</span>30, 31, 100, 331</p>
         <p><span class="bus b">간선</span>302, 303, 320, 333, 343, 345, 350, 360, 422, N13, N37</p>
         <p><span class="bus gr">지선</span>3322, 3420</p>
         <p><span class="bus r">직행</span>500-1, 500-1A, 1009, 1112, 1117, 1650, 3302, 4305, G2100, G6009</p>
       </dd>
-      <dt>자가용</dt>
+      <dt>[자가용]</dt>
       <dd>네비게이션에 ‘송파구 송파대로 155’ 검색</dd>
     </dl>
   </section>
 
   <!-- ===== 안내 ===== -->
   <section class="sec info">
-    <p class="label en fade">INFORMATION</p>
+    <p class="label fade">INFORMATION</p>
     <h2 class="title fade">안내 말씀</h2>
     <div class="info-card fade">
       <h3>식사 안내</h3>
@@ -114,7 +117,7 @@
 
   <!-- ===== 참석 여부 ===== -->
   <section class="sec rsvp">
-    <p class="label en fade">R.S.V.P.</p>
+    <p class="label fade">R.S.V.P.</p>
     <h2 class="title fade">참석 의사 전달</h2>
     <p class="desc fade">축하의 마음으로 참석해 주시는 분들을<br>더욱 정성껏 모실 수 있도록<br>참석 여부를 알려주시면 감사하겠습니다.</p>
     <button class="btn-fill fade" data-open="rsvpModal">참석 의사 전달하기</button>
@@ -122,7 +125,7 @@
 
   <!-- ===== 마음 전하실 곳 ===== -->
   <section class="sec account">
-    <p class="label en fade">ACCOUNT</p>
+    <p class="label fade">ACCOUNT</p>
     <h2 class="title fade">마음 전하실 곳</h2>
     <p class="desc fade">참석이 어려우신 분들을 위해<br>계좌번호를 기재하였습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
     <div class="acc-group fade" id="accGroom"></div>
@@ -131,7 +134,7 @@
 
   <!-- ===== 방명록 ===== -->
   <section class="sec guestbook">
-    <p class="label en fade">GUESTBOOK</p>
+    <p class="label fade">GUESTBOOK</p>
     <h2 class="title fade">축하 메시지</h2>
     <form class="gb-form fade" id="gbForm">
       <input name="name" maxlength="20" placeholder="이름" required>
@@ -143,9 +146,15 @@
 
   <!-- ===== 공유 ===== -->
   <section class="sec share">
-    <button class="btn-kakao" id="shareKakao"><i class="ic kakao">K</i>카카오톡으로 공유하기</button>
-    <button class="btn-line" id="shareLink">청첩장 주소 복사하기</button>
-    <p class="thanks en">Thank you</p>
+    <span class="divider"></span>
+    <p class="label fade">SHARE</p>
+    <h2 class="title fade">소중한 분들에게 전해주세요</h2>
+    <div class="share-btns fade">
+      <button id="shareKakao"><i><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8L6 20l3.8-2.5c.7.1 1.4.2 2.2.2 5 0 9-3.1 9-7s-4-6.7-9-6.7z"/></svg></i>KAKAO</button>
+      <button id="shareLink"><i><svg viewBox="0 0 24 24" class="line"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i>LINK</button>
+      <button id="shareMore"><i><svg viewBox="0 0 24 24" class="line"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></i>MORE</button>
+    </div>
+    <p class="thanks script">Thank you</p>
   </section>
 </main>
 

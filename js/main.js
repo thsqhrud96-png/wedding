@@ -54,10 +54,9 @@
   }
   var dayName = DAYS[wedding.getDay()];
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  $("#coverDate").textContent = D.year + " · " + pad(D.month) + " · " + pad(D.day);
-  $(".cover-day").textContent = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"][wedding.getDay()];
   var dateKo = D.year + "년 " + D.month + "월 " + D.day + "일 " + dayName + "요일 " + ampm(D.hour, D.minute);
-  $("#coverInfo").innerHTML = dateKo + "<br>" + C.venue.name + " " + C.venue.hall;
+  var dateDot = D.year + "." + pad(D.month) + "." + pad(D.day);
+  $("#coverInfo").innerHTML = dateDot + " " + dayName + "요일 " + ampm(D.hour, D.minute) + "<br>" + C.venue.name + " " + C.venue.hall;
 
   /* ---------- 혼주 ---------- */
   function parentLine(p, child) {
@@ -67,7 +66,7 @@
 
   /* ---------- 달력 + D-day ---------- */
   (function () {
-    $("#calHead").textContent = D.year + "년 " + D.month + "월 " + D.day + "일 " + dayName + "요일 " + ampm(D.hour, D.minute);
+    $("#calHead").innerHTML = '<b class="script">' + dateDot + "</b><span>" + dayName + "요일 " + ampm(D.hour, D.minute) + "</span>";
     var first = new Date(D.year, D.month - 1, 1).getDay();
     var last = new Date(D.year, D.month, 0).getDate();
     var h = "<table><thead><tr>";
@@ -103,21 +102,13 @@
 
   /* ---------- 갤러리 + 라이트박스 ---------- */
   (function () {
-    var n = C.galleryCount, SHOW = 9, g = $("#gallery"), h = "";
-    for (var i = 1; i <= n; i++) {
-      var id = pad(i);
-      h += '<button data-i="' + (i - 1) + '"' + (i > SHOW ? ' class="hidden"' : "") + '><img src="images/gallery/' + id + '_t.webp" loading="lazy" decoding="async" alt="사진 ' + i + '"></button>';
+    var n = C.galleryCount, SHOW = 6, g = $("#gallery"), h = "";
+    for (var i = 1; i <= Math.min(n, SHOW); i++) {
+      var id = pad(i), more = i === SHOW && n > SHOW;
+      h += '<button data-i="' + (i - 1) + '"' + (more ? ' class="more-tile"' : "") + '><img src="images/gallery/' + id + '_t.webp" loading="lazy" decoding="async" alt="사진 ' + i + '">' +
+        (more ? "<span><b>+" + (n - SHOW + 1) + "</b>MORE</span>" : "") + "</button>";
     }
     g.innerHTML = h;
-    var more = $("#galleryMore");
-    if (n <= SHOW) more.style.display = "none";
-    more.addEventListener("click", function () {
-      var open = more.dataset.open === "1";
-      $$(".gallery button", g).forEach(function (b, idx) { if (idx >= SHOW) b.classList.toggle("hidden", open); });
-      more.dataset.open = open ? "" : "1";
-      more.textContent = open ? "사진 더보기" : "접기";
-      if (open) g.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
 
     var lb = $("#lightbox"), track = $("#lbTrack"), cnt = $("#lbCount"), cur = 0, built = false;
     function load(i) {
@@ -322,6 +313,10 @@
     } else copy(pageUrl, "주소가 복사되었어요. 카카오톡에 붙여넣어 주세요");
   });
   $("#shareLink").addEventListener("click", function () { copy(pageUrl, "청첩장 주소가 복사되었습니다"); });
+  $("#shareMore").addEventListener("click", function () {
+    if (navigator.share) navigator.share({ title: document.title, url: pageUrl }).catch(function () {});
+    else copy(pageUrl, "청첩장 주소가 복사되었습니다");
+  });
 
   /* ---------- 배경음악 ---------- */
   (function () {
