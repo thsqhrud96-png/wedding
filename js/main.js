@@ -52,72 +52,65 @@
     var s = (h < 12 ? "오전 " : "오후 ") + ((h % 12) || 12) + "시";
     return m ? s + " " + m + "분" : s;
   }
-  var dayName = DAYS[wedding.getDay()];
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  $("#coverDate").textContent = D.year + " · " + pad(D.month) + " · " + pad(D.day);
-  $(".cover-day").textContent = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"][wedding.getDay()];
+  var dayName = DAYS[wedding.getDay()];
   var dateKo = D.year + "년 " + D.month + "월 " + D.day + "일 " + dayName + "요일 " + ampm(D.hour, D.minute);
-  $("#coverInfo").innerHTML = dateKo + "<br>" + C.venue.name + " " + C.venue.hall;
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAYEN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var h12 = (D.hour % 12) || 12, ap = D.hour < 12 ? "AM" : "PM";
+  $("#coverDate").textContent = D.year + "." + pad(D.month) + "." + pad(D.day);
+  $("#coverTime").textContent = DAYEN[wedding.getDay()].slice(0, 3).toUpperCase() + " " + h12 + ":" + pad(D.minute) + ap;
+  $("#celebDate").textContent = D.year + "." + pad(D.month) + "." + pad(D.day) + " " + ap + " " + h12 + ":" + pad(D.minute);
+  $("#monthName").textContent = MON[D.month - 1] + ".";
+  $("#calHead").textContent = DAYEN[wedding.getDay()] + ", " + MON[D.month - 1] + " " + D.day + ", " + D.year;
+
+  /* ---------- 테마 (Brightly / Midnight) ---------- */
+  (function () {
+    var root = document.documentElement, btns = $$("[data-theme-set]");
+    function set(t) {
+      if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      btns.forEach(function (b) { b.classList.toggle("on", b.dataset.themeSet === t); });
+      try { localStorage.setItem("theme3", t); } catch (e) {}
+      var mc = document.querySelector("meta[name=theme-color]"); if (mc) mc.content = t === "dark" ? "#121212" : "#ffffff";
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.themeSet); }); });
+    set(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  })();
 
   /* ---------- 혼주 ---------- */
   function parentLine(p, child) {
-    return '<p>' + p.father + ' · ' + p.mother + '<span class="rel">의 ' + p.relation + '</span><b>' + child + '</b></p>';
+    return '<p><span>' + p.father + ' · ' + p.mother + '의 ' + p.relation + '</span><b>' + child + '</b></p>';
   }
   $("#parents").innerHTML = parentLine(C.groomParents, C.groom.first) + parentLine(C.brideParents, C.bride.first);
 
   /* ---------- 달력 + D-day ---------- */
   (function () {
-    $("#calHead").textContent = D.year + "년 " + D.month + "월 " + D.day + "일 " + dayName + "요일 " + ampm(D.hour, D.minute);
-    var first = new Date(D.year, D.month - 1, 1).getDay();
-    var last = new Date(D.year, D.month, 0).getDate();
-    var h = "<table><thead><tr>";
-    ["S", "M", "T", "W", "T", "F", "S"].forEach(function (d, i) { h += "<th" + (i === 0 ? ' class="sun"' : "") + ">" + d + "</th>"; });
-    h += "</tr></thead><tbody><tr>";
-    for (var i = 0; i < first; i++) h += "<td></td>";
-    for (var d = 1; d <= last; d++) {
-      var col = (first + d - 1) % 7;
-      if (col === 0 && d !== 1) h += "</tr><tr>";
-      var cls = [];
-      if (col === 0) cls.push("sun");
-      if (d === D.day) cls.push("day-on");
-      h += '<td class="' + cls.join(" ") + '"><span>' + d + "</span></td>";
-    }
-    h += "</tr></tbody></table>";
+    var last = new Date(D.year, D.month, 0).getDate(), h = "";
+    for (var d = 1; d <= last; d++) h += "<span" + (d === D.day ? ' class="on"' : "") + ">" + d + "</span>";
     $("#calendar").innerHTML = h;
-
     function tick() {
-      var now = new Date(), diff = wedding - now;
-      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      var wd = new Date(D.year, D.month - 1, D.day);
-      var days = Math.round((wd - today) / 86400000);
-      var msg;
-      if (days > 0) msg = C.groom.first + " <em>♥</em> " + C.bride.first + "의 결혼식이 <em>" + days + "일</em> 남았습니다.";
-      else if (days === 0) msg = "오늘은 " + C.groom.first + " <em>♥</em> " + C.bride.first + "의 결혼식 날입니다.";
-      else msg = C.groom.first + " <em>♥</em> " + C.bride.first + "의 결혼식이 <em>" + (-days) + "일</em> 지났습니다.";
-      var s = Math.max(0, Math.floor(diff / 1000));
-      var parts = [[Math.floor(s / 86400), "DAYS"], [Math.floor(s / 3600) % 24, "HOUR"], [Math.floor(s / 60) % 60, "MIN"], [s % 60, "SEC"]];
-      $("#dday").innerHTML = '<div class="count">' + parts.map(function (p) { return "<div><b>" + p[0] + "</b><small>" + p[1] + "</small></div>"; }).join("") + "</div><p>" + msg + "</p>";
+      var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var days = Math.round((new Date(D.year, D.month - 1, D.day) - today) / 86400000);
+      $("#dday").textContent = days > 0 ? "D-" + days + "일 ♡" : days === 0 ? "D-Day ♡" : "D+" + (-days) + "일 ♡";
     }
-    tick(); setInterval(tick, 1000);
+    tick(); setInterval(tick, 60000);
   })();
 
   /* ---------- 갤러리 + 라이트박스 ---------- */
   (function () {
-    var n = C.galleryCount, SHOW = 9, g = $("#gallery"), h = "";
-    for (var i = 1; i <= n; i++) {
-      var id = pad(i);
-      h += '<button data-i="' + (i - 1) + '"' + (i > SHOW ? ' class="hidden"' : "") + '><img src="images/gallery/' + id + '_t.webp" loading="lazy" decoding="async" alt="사진 ' + i + '"></button>';
-    }
+    var n = C.galleryCount, g = $("#gStrip"), h = "";
+    for (var i = 1; i <= n; i++)
+      h += '<button data-i="' + (i - 1) + '"><img src="images/gallery/' + pad(i) + '_t.webp" loading="lazy" decoding="async" alt="사진 ' + i + '"></button>';
     g.innerHTML = h;
-    var more = $("#galleryMore");
-    if (n <= SHOW) more.style.display = "none";
-    more.addEventListener("click", function () {
-      var open = more.dataset.open === "1";
-      $$(".gallery button", g).forEach(function (b, idx) { if (idx >= SHOW) b.classList.toggle("hidden", open); });
-      more.dataset.open = open ? "" : "1";
-      more.textContent = open ? "사진 더보기" : "접기";
-      if (open) g.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    var gc = $("#gCount"), raf;
+    g.addEventListener("scroll", function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var w = g.firstChild.offsetWidth + 8;
+        gc.textContent = (Math.min(n - 1, Math.round(g.scrollLeft / w)) + 1) + " / " + n;
+      });
+    }, { passive: true });
+    g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) open(+b.dataset.i); });
 
     var lb = $("#lightbox"), track = $("#lbTrack"), cnt = $("#lbCount"), cur = 0, built = false;
     function load(i) {
@@ -140,8 +133,7 @@
       }
       lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); lock(); go(i, false);
     }
-    function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); unlock(); }
-    g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) open(+b.dataset.i); });
+    function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); unlock(); g.children[cur] && g.scrollTo({ left: g.children[cur].offsetLeft - (g.clientWidth - g.children[cur].offsetWidth) / 2 }); }
     $(".lb-close").addEventListener("click", close);
     document.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("open")) return;
@@ -175,6 +167,23 @@
     });
   })();
 
+  /* ---------- 계좌 (탭) ---------- */
+  (function () {
+    var box = $("#accRows"), tabs = $$(".tabs button");
+    var cp = '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+    function show(side) {
+      box.innerHTML = C.accounts[side].map(function (a) {
+        var ready = a.bank && a.number;
+        return '<div class="acc-row"><p class="who">' + a.role + "<span>|</span><b>" + a.name + "</b></p>" +
+          (ready ? '<p class="num"><small>' + a.bank + "</small>" + a.number + '</p><button class="copy" data-copy="' + a.bank + " " + a.number + '" data-msg="계좌번호가 복사되었습니다">COPY ' + cp + "</button>"
+                 : '<p class="num pending">계좌 정보 준비 중</p>') + "</div>";
+      }).join("");
+      tabs.forEach(function (t) { t.classList.toggle("on", t.dataset.tab === side); });
+    }
+    tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.tab); }); });
+    show("groom");
+  })();
+
   /* ---------- 지도 / 길찾기 ---------- */
   (function () {
     var q = encodeURIComponent(C.venue.searchQuery);
@@ -190,27 +199,6 @@
     img.alt = "약도"; img.onload = function () { box.innerHTML = ""; box.appendChild(img); };
     img.onerror = function () { box.innerHTML = "<p>약도 이미지 준비 중</p>"; };
     img.src = C.venue.mapImage;
-  })();
-
-  /* ---------- 계좌 ---------- */
-  (function () {
-    function group(el, title, list) {
-      var h = '<button class="acc-head">' + title + '</button><div class="acc-body"><div>';
-      list.forEach(function (a) {
-        var ready = a.bank && a.number;
-        h += '<div class="acc-item"><div><p class="who">' + a.role + " · " + a.name + "</p>";
-        if (ready) {
-          h += '<p class="num">' + a.bank + " " + a.number + '</p></div><div class="acc-btns">' +
-            '<button data-copy="' + a.bank + " " + a.number + '" data-msg="계좌번호가 복사되었습니다">복사</button>' +
-            (C.showKakaoPay && a.kakaopay ? '<a class="pay" href="' + a.kakaopay + '" target="_blank" rel="noopener">카카오페이</a>' : "") + "</div>";
-        } else h += '<p class="pending">계좌 정보 준비 중</p></div>';
-        h += "</div>";
-      });
-      el.innerHTML = h + "</div></div>";
-      $(".acc-head", el).addEventListener("click", function () { el.classList.toggle("open"); });
-    }
-    group($("#accGroom"), "신랑측 계좌번호", C.accounts.groom);
-    group($("#accBride"), "신부측 계좌번호", C.accounts.bride);
   })();
 
   /* ---------- 연락처 ---------- */
@@ -264,17 +252,18 @@
 
   /* ---------- 방명록 ---------- */
   (function () {
-    var list = $("#gbList"), f = $("#gbForm"), items = [], shown = 5, LS = "gb_preview";
+    var list = $("#gbList"), f = $("#gbForm"), items = [], shown = 3, LS = "gb_preview";
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function render() {
-      if (!items.length) { list.innerHTML = '<li class="empty">첫 번째 축하 메시지를 남겨주세요</li>'; return; }
-      var h = items.slice(0, shown).map(function (it) {
-        return '<li><p><span class="gb-name">' + esc(it.name) + '</span><span class="gb-date">' + esc(it.date || "") + '</span></p><p class="gb-msg">' + esc(it.message) + "</p></li>";
+      if (!items.length) { list.innerHTML = '<li class="empty">남겨진 방명록이 없습니다.<br>첫 번째 축하 메시지를 남겨주세요.</li>'; $("#gbAll").style.display = "none"; return; }
+      list.innerHTML = items.slice(0, shown).map(function (it) {
+        return '<li><p class="gb-msg">' + esc(it.message) + '</p><p class="gb-foot"><span class="gb-name">From. ' + esc(it.name) + '</span><span class="gb-date">' + esc(it.date || "") + "</span></p></li>";
       }).join("");
-      if (items.length > shown) h += '<li class="empty"><button class="btn-line gb-more">더보기 (' + (items.length - shown) + ")</button></li>";
-      list.innerHTML = h;
-      var m = $(".gb-more", list); if (m) m.addEventListener("click", function () { shown += 10; render(); });
+      var all = $("#gbAll");
+      all.style.display = items.length > 3 ? "" : "none";
+      all.firstChild.textContent = shown >= items.length ? "접기 " : "전체 보기 ";
     }
+    $("#gbAll").addEventListener("click", function () { shown = shown >= items.length ? 3 : items.length; render(); });
     function today() { var d = new Date(); return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()); }
     function load() {
       if (!C.sheetApi) { try { items = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) { items = []; } render(); return; }
@@ -289,10 +278,10 @@
       if (!C.sheetApi) {
         it.date = today(); items.unshift(it);
         try { localStorage.setItem(LS, JSON.stringify(items)); } catch (er) {}
-        f.reset(); render(); toast("미리보기: 이 기기에만 저장돼요"); return;
+        f.reset(); closeModal($("#gbModal")); render(); toast("미리보기: 이 기기에만 저장돼요"); return;
       }
       var btn = $("button", f); btn.disabled = true; btn.textContent = "등록 중…";
-      api(it).then(function () { f.reset(); toast("축하 메시지가 등록되었습니다"); load(); })
+      api(it).then(function () { f.reset(); closeModal($("#gbModal")); toast("축하 메시지가 등록되었습니다"); load(); })
         .catch(function () { toast("등록에 실패했어요. 잠시 후 다시 시도해주세요"); })
         .then(function () { btn.disabled = false; btn.textContent = "남기기"; });
     });
@@ -333,6 +322,59 @@
     });
     // 다른 앱으로 전환되면 멈춤
     document.addEventListener("visibilitychange", function () { if (document.hidden && !a.paused) { a.pause(); b.classList.remove("on"); } });
+  })();
+
+  /* ---------- 오프닝 영상 ---------- */
+  (function () {
+    var hero = $("#hero"), scenes = $$("#hero .scene"), k = 0, timer, subTimers = [], visible = true;
+    function vids(el) { return $$("video", el); }
+    function play(v) { v.muted = true; try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function clearSubs() { subTimers.forEach(clearTimeout); subTimers = []; }
+    function show(i) {
+      clearTimeout(timer); clearSubs();
+      scenes.forEach(function (sc, j) {
+        sc.classList.toggle("on", j === i);
+        if (j !== i) setTimeout(function () { if (!sc.classList.contains("on")) { vids(sc).forEach(function (v) { v.pause(); }); $$(".third", sc).forEach(function (t) { t.classList.remove("show"); }); } }, 1300);
+      });
+      var sc = scenes[i], thirds = $$(".third", sc);
+      if (thirds.length) {
+        // 삼분할: 위에서부터 한 칸씩 나타나기
+        thirds.forEach(function (t) { t.classList.remove("show"); });
+        thirds.forEach(function (t, n) {
+          subTimers.push(setTimeout(function () { t.classList.add("show"); play($("video", t)); }, 300 + n * 2000));
+        });
+      } else vids(sc).forEach(play);
+      // 다음 장면 영상 미리 불러오기
+      vids(scenes[(i + 1) % scenes.length]).forEach(function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } });
+      timer = setTimeout(function () { if (visible) { k = (k + 1) % scenes.length; show(k); } }, +sc.dataset.dur || 6000);
+    }
+    show(0);
+    // 저전력 모드 등으로 자동재생이 막혔을 때: 첫 터치에 재생
+    var kick = function () { vids(scenes[k]).forEach(function (v) { if (v.paused && (!v.closest(".third") || v.closest(".third.show"))) play(v); }); document.removeEventListener("touchstart", kick); };
+    document.addEventListener("touchstart", kick, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) {
+      var was = visible; visible = en[0].isIntersecting;
+      if (visible && !was) show(k);
+      else if (!visible) { clearTimeout(timer); clearSubs(); vids(hero).forEach(function (v) { v.pause(); }); }
+    }).observe(hero);
+
+    // 눈 내리는 효과
+    var cv = $("#snow"), ctx = cv.getContext("2d"), flakes = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); window.addEventListener("resize", size);
+    for (var i = 0; i < 70; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + 0.6, s: Math.random() * 0.5 + 0.25, w: Math.random() * 6.28, o: Math.random() * 0.5 + 0.45 });
+    function frame() {
+      if (visible) {
+        ctx.clearRect(0, 0, W, H);
+        flakes.forEach(function (f) {
+          f.y += f.s; f.w += 0.015; f.x += Math.sin(f.w) * 0.3;
+          if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "rgba(255,255,255," + f.o + ")"; ctx.fill();
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) frame();
   })();
 
   /* ---------- 나타나기 효과 ---------- */

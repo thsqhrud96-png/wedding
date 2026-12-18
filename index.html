@@ -4,11 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#121212">
 <title>한승규 ♥ 손보경 결혼합니다</title>
-<meta name="description" content="2027년 3월 28일 일요일 오후 1시 20분, 더컨벤션 송파문정 12층 그랜드볼룸">
-
-<!-- 링크 미리보기 (카카오톡·문자 등). 배포 후 주소를 실제 주소로 바꿔주세요 -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="한승규 ♥ 손보경 결혼합니다">
 <meta property="og:description" content="2027년 3월 28일 일요일 오후 1시 20분 · 더컨벤션 송파문정">
@@ -16,29 +13,55 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://thsqhrud96-png.github.io/wedding/">
-
+<meta name="description" content="2027년 3월 28일 일요일 오후 1시 20분, 더컨벤션 송파문정 12층 그랜드볼룸">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/main.webp">
+<link href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mrs+Saint+Delafield&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/p2/p3-poster.jpg">
 <link rel="stylesheet" href="css/style.css">
+<script>(function(){var t="dark";try{t=localStorage.getItem("theme3")||"dark"}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 </head>
 <body>
+<div class="theme-toggle" role="group" aria-label="화면 테마">
+  <button data-theme-set="light">Brightly</button><button data-theme-set="dark" class="on">Midnight</button>
+</div>
 <main class="wrap">
 
-  <!-- ===== 메인 ===== -->
+  <!-- 커버 -->
   <section class="cover">
-    <p class="cover-date en" id="coverDate">2027 · 03 · 28</p>
-    <p class="cover-day en">SUNDAY</p>
-    <div class="cover-photo"><img src="images/main.webp" alt="신랑 신부 사진" width="1000" height="1500" fetchpriority="high"></div>
-    <h1 class="cover-names">한승규<span class="amp">그리고</span>손보경</h1>
-    <p class="cover-info" id="coverInfo">2027년 3월 28일 일요일 오후 1시 20분<br>더컨벤션 송파문정 12층 그랜드볼룸</p>
+    <div class="hero" id="hero">
+      <div class="scene full on" data-dur="6000">
+        <video src="video/p3-1.mp4" poster="images/p2/p3-poster.jpg" muted playsinline loop preload="auto"></video>
+        <p class="hand">Side by side</p>
+      </div>
+      <div class="scene full" data-dur="7300">
+        <video src="video/p3-2.mp4" muted playsinline loop preload="metadata"></video>
+        <p class="hand">Always</p>
+      </div>
+      <div class="scene tri" data-dur="9500">
+        <div class="third"><video src="video/p3-3.mp4" muted playsinline loop preload="metadata"></video><p class="hand">We are</p></div>
+        <div class="third"><video src="video/p3-4.mp4" muted playsinline loop preload="metadata"></video><p class="hand">getting</p></div>
+        <div class="third"><video src="video/p3-5.mp4" muted playsinline loop preload="metadata"></video><p class="hand">married!</p></div>
+      </div>
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+      <div class="hero-fade"></div>
+    </div>
+    <div class="cover-meta">
+      <span id="coverDate">2027.03.28</span><span>WITH LOVE</span><span id="coverTime">SUN 1:20PM</span>
+    </div>
   </section>
 
-  <!-- ===== 인사말 ===== -->
+  <!-- Celebrate -->
+  <section class="sec celebrate">
+    <p class="star fade">✷</p>
+    <p class="it-caps fade">CELEBRATE!</p>
+    <figure class="soft fade"><video src="video/v-celebrate.mp4" poster="images/p2/celebrate-poster.jpg" autoplay muted loop playsinline preload="auto" width="800" height="506"></video></figure>
+    <h2 class="big-title fade">OUR,<br>WEDDING<span class="script">Party</span></h2>
+    <p class="meta fade" id="celebDate">2027.03.28 PM 1:20</p>
+  </section>
+
+  <!-- 인사말 -->
   <section class="sec greeting">
-    <p class="label en fade">INVITATION</p>
-    <h2 class="title fade">소중한 분들을 초대합니다</h2>
     <p class="poem fade">
       서로 다른 길을 걸어온 두 사람이<br>
       이제 같은 곳을 바라보며<br>
@@ -48,123 +71,135 @@
       따뜻한 마음으로 축복해 주신다면<br>
       더없는 기쁨으로 간직하겠습니다.
     </p>
-    <div class="parents fade" id="parents"></div>
-    <div class="acc-group fade" id="ctGroom"></div>
-    <div class="acc-group fade" id="ctBride"></div>
-  </section>
-
-  <!-- ===== 달력 ===== -->
-  <section class="sec calendar-sec">
-    <p class="label en fade">WEDDING DAY</p>
-    <p class="cal-head fade" id="calHead"></p>
-    <div class="calendar fade" id="calendar"></div>
-    <div class="dday fade" id="dday"></div>
-  </section>
-
-  <!-- ===== 갤러리 ===== -->
-  <section class="sec gallery-sec">
-    <p class="label en fade">GALLERY</p>
-    <h2 class="title fade">우리의 순간</h2>
-    <div class="gallery fade" id="gallery"></div>
-    <button class="btn-line more fade" id="galleryMore">사진 더보기</button>
-  </section>
-
-  <!-- ===== 오시는 길 ===== -->
-  <section class="sec location">
-    <p class="label en fade">LOCATION</p>
-    <h2 class="title fade">오시는 길</h2>
-    <p class="venue-name fade">더컨벤션 송파문정 <span>12층 그랜드볼룸</span></p>
-    <p class="venue-addr fade">서울특별시 송파구 송파대로 155 (NH송파농협)
-      <button class="copy-mini" data-copy="서울특별시 송파구 송파대로 155">주소 복사</button></p>
-    <div class="map fade" id="mapBox"></div>
-    <div class="nav-btns fade">
-      <a id="navNaver" target="_blank" rel="noopener"><i class="ic naver">N</i>네이버지도</a>
-      <a id="navKakao" target="_blank" rel="noopener"><i class="ic kakao">K</i>카카오맵</a>
-      <a id="navTmap"><i class="ic tmap">T</i>티맵</a>
+    <div class="couple fade">
+      <figure><img src="images/p2/bride3.webp" alt="신부" loading="lazy" width="600" height="600"><figcaption><i>Bride.</i> 손보경</figcaption></figure>
+      <figure><img src="images/p2/groom3.webp" alt="신랑" loading="lazy" width="600" height="600"><figcaption class="r"><i>Groom.</i> 한승규</figcaption></figure>
     </div>
+    <div class="parents fade" id="parents"></div>
+    <div class="acc-list fade">
+      <div class="acc-group" id="ctGroom"></div>
+      <div class="acc-group" id="ctBride"></div>
+    </div>
+  </section>
 
+  <!-- 갤러리 -->
+  <section class="sec gallery-sec">
+    <h2 class="it-title fade">WEDDING GALLERY</h2>
+    <div class="g-sub fade"><span>Our Story</span><span>Wedding Photo</span></div>
+    <div class="g-strip fade" id="gStrip"></div>
+    <p class="g-count fade" id="gCount">1 / 20</p>
+  </section>
+
+  <!-- 날짜 -->
+  <section class="sec date-sec">
+    <h2 class="it-title fade">DATE</h2>
+    <figure class="date-photo fade"><img src="images/p2/date3.webp" alt="" loading="lazy" width="600" height="600"></figure>
+    <p class="month script fade" id="monthName">March.</p>
+    <div class="mini-cal fade" id="calendar"></div>
+    <p class="it-line fade" id="calHead"></p>
+    <p class="dday fade" id="dday"></p>
+  </section>
+
+  <!-- 안내 -->
+  <section class="sec info-sec">
+    <h2 class="it-title fade">INFORMATION</h2>
+    <div class="info-list">
+      <article class="info-item fade"><h3>Wedding Ceremony</h3>
+        <p>2027년 3월 28일 일요일 오후 1시 20분<br>더컨벤션 송파문정 12층 그랜드볼룸에서<br>저희 두 사람의 시작을 함께해 주세요.</p></article>
+      <article class="info-item fade"><h3>Dinner Buffet</h3>
+        <p>예식 후 뷔페가 준비되어 있습니다.<br>귀한 걸음 하시어 함께 식사하시길 바랍니다.</p></article>
+      <article class="info-item fade"><h3>Parking</h3>
+        <p>연회장 입구에서 주차권을 받으실 수 있습니다.<br>2시간 무료 · 이후 10분당 1,000원</p></article>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="sec location">
+    <h2 class="it-title fade">WEDDING LOCATION</h2>
+    <p class="meta fade">더컨벤션 송파문정 12층 그랜드볼룸</p>
+    <div class="map-box fade">
+      <div class="map" id="mapBox"></div>
+      <button class="addr" data-copy="서울특별시 송파구 송파대로 155" data-msg="주소가 복사되었습니다">서울특별시 송파구 송파대로 155 <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+    </div>
+    <div class="nav-btns fade">
+      <a id="navNaver" target="_blank" rel="noopener"><b class="ic">N</b>네이버 지도</a>
+      <a id="navTmap"><b class="ic">T</b>티맵</a>
+      <a id="navKakao" target="_blank" rel="noopener"><b class="ic">K</b>카카오맵</a>
+    </div>
     <dl class="ways fade">
-      <dt>지하철</dt>
-      <dd>8호선 <b>문정역 3번 출구</b> 도보 5분</dd>
+      <dt>지하철</dt><dd>8호선 문정역 3번 출구 도보 5분</dd>
       <dt>버스</dt>
-      <dd>
-        <p><span class="bus g">일반</span>30, 31, 100, 331</p>
-        <p><span class="bus b">간선</span>302, 303, 320, 333, 343, 345, 350, 360, 422, N13, N37</p>
-        <p><span class="bus gr">지선</span>3322, 3420</p>
-        <p><span class="bus r">직행</span>500-1, 500-1A, 1009, 1112, 1117, 1650, 3302, 4305, G2100, G6009</p>
-      </dd>
-      <dt>자가용</dt>
-      <dd>네비게이션에 ‘송파구 송파대로 155’ 검색</dd>
+      <dd>일반 30, 31, 100, 331<br>간선 302, 303, 320, 333, 343, 345, 350, 360, 422, N13, N37<br>지선 3322, 3420<br>직행 500-1, 500-1A, 1009, 1112, 1117, 1650, 3302, 4305, G2100, G6009</dd>
+      <dt>자가용</dt><dd>네비게이션: 송파구 송파대로 155<br>주차: 연회장 입구에서 주차권 수령 (2시간 무료)</dd>
     </dl>
   </section>
 
-  <!-- ===== 안내 ===== -->
-  <section class="sec info">
-    <p class="label en fade">INFORMATION</p>
-    <h2 class="title fade">안내 말씀</h2>
-    <div class="info-card fade">
-      <h3>식사 안내</h3>
-      <p>예식 후 뷔페가 준비되어 있습니다.<br>귀한 걸음 하시어 함께 식사하시길 바랍니다.</p>
+  <!-- 계좌 -->
+  <section class="sec gift">
+    <h2 class="it-title fade">WEDDING GIFT</h2>
+    <div class="tabs fade" role="tablist">
+      <button class="on" data-tab="groom">신랑측에게</button><button data-tab="bride">신부측에게</button>
     </div>
-    <div class="info-card fade">
-      <h3>주차 안내</h3>
-      <p>연회장 입구에서 주차권을 받으실 수 있습니다.<br>2시간 무료 · 이후 10분당 1,000원</p>
-    </div>
+    <div class="acc-rows fade" id="accRows"></div>
   </section>
 
-  <!-- ===== 참석 여부 ===== -->
+  <!-- 참석 여부 -->
   <section class="sec rsvp">
-    <p class="label en fade">R.S.V.P.</p>
-    <h2 class="title fade">참석 의사 전달</h2>
-    <p class="desc fade">축하의 마음으로 참석해 주시는 분들을<br>더욱 정성껏 모실 수 있도록<br>참석 여부를 알려주시면 감사하겠습니다.</p>
-    <button class="btn-fill fade" data-open="rsvpModal">참석 의사 전달하기</button>
+    <p class="star fade">✷</p>
+    <h2 class="it-title fade">RSVP</h2>
+    <p class="body fade">기쁜 날, 함께해주시면 더없이 행복할 것 같아요.<br>식사 준비를 위해 참석 여부를 알려주세요.</p>
+    <button class="soft-btn fade" data-open="rsvpModal"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>참석 여부 응답하기</button>
   </section>
 
-  <!-- ===== 마음 전하실 곳 ===== -->
-  <section class="sec account">
-    <p class="label en fade">ACCOUNT</p>
-    <h2 class="title fade">마음 전하실 곳</h2>
-    <p class="desc fade">참석이 어려우신 분들을 위해<br>계좌번호를 기재하였습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
-    <div class="acc-group fade" id="accGroom"></div>
-    <div class="acc-group fade" id="accBride"></div>
-  </section>
-
-  <!-- ===== 방명록 ===== -->
+  <!-- 방명록 -->
   <section class="sec guestbook">
-    <p class="label en fade">GUESTBOOK</p>
-    <h2 class="title fade">축하 메시지</h2>
-    <form class="gb-form fade" id="gbForm">
-      <input name="name" maxlength="20" placeholder="이름" required>
-      <textarea name="message" maxlength="300" rows="3" placeholder="축하의 마음을 남겨주세요" required></textarea>
-      <button class="btn-fill" type="submit">남기기</button>
-    </form>
+    <p class="star fade">✷</p>
+    <h2 class="it-title fade">GUESTBOOK</h2>
+    <p class="body fade">축하의 마음을 남겨주세요.</p>
     <ul class="gb-list fade" id="gbList"></ul>
+    <div class="gb-btns fade">
+      <button id="gbAll">전체 보기</button>
+      <button class="soft-btn sm" data-open="gbModal"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>작성하기</button>
+    </div>
   </section>
 
-  <!-- ===== 공유 ===== -->
-  <section class="sec share">
-    <button class="btn-kakao" id="shareKakao"><i class="ic kakao">K</i>카카오톡으로 공유하기</button>
-    <button class="btn-line" id="shareLink">청첩장 주소 복사하기</button>
-    <p class="thanks en">Thank you</p>
+  <!-- 엔딩 -->
+  <section class="sec ending">
+    <figure class="std fade"><img src="images/vlog/thanks.webp" alt="" loading="lazy" width="960" height="640"><p class="script">Save the date</p></figure>
+    <p class="names fade">SEUNGGYU <i>and</i> BOKYUNG</p>
+    <p class="body fade">저희의 가장 특별한 날<br>함께해 주시면 감사하겠습니다</p>
+    <div class="share fade">
+      <button id="shareKakao"><svg viewBox="0 0 24 24" class="fill"><path d="M12 4C7 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8L6 20l3.8-2.5c.7.1 1.4.2 2.2.2 5 0 9-3.1 9-7s-4-6.7-9-6.7z"/></svg>KAKAO</button>
+      <button id="shareLink"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>LINK</button>
+    </div>
   </section>
 </main>
 
-<!-- 배경음악 (처음엔 꺼짐, 탭하면 재생) -->
-<button class="bgm" id="bgmBtn" aria-label="배경음악 켜기"><span></span><span></span><span></span></button>
+<button class="bgm" id="bgmBtn" aria-label="배경음악 켜기"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
 <audio id="bgm" src="audio/bgm.mp3" loop preload="none"></audio>
 
-<!-- 사진 크게 보기 -->
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button class="lb-close" aria-label="닫기">×</button>
   <div class="lb-track" id="lbTrack"></div>
   <p class="lb-count" id="lbCount"></p>
 </div>
 
-<!-- 참석 여부 -->
+<div class="modal" id="gbModal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" aria-label="닫기">×</button>
+    <h3 class="modal-title">방명록 작성</h3>
+    <form class="gb-form" id="gbForm">
+      <input name="name" maxlength="20" placeholder="이름" required>
+      <textarea name="message" maxlength="300" rows="4" placeholder="축하의 마음을 남겨주세요" required></textarea>
+      <button class="btn-dark" type="submit">남기기</button>
+    </form>
+  </div>
+</div>
+
 <div class="modal" id="rsvpModal" aria-hidden="true">
   <div class="modal-box">
     <button class="modal-close" aria-label="닫기">×</button>
-    <h3 class="modal-title">참석 의사 전달</h3>
+    <h3 class="modal-title">참석 여부 전달</h3>
     <form id="rsvpForm" class="rsvp-form">
       <p class="f-label">어느 측 하객이신가요?</p>
       <div class="seg"><label><input type="radio" name="side" value="신랑측" required><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div>
@@ -178,7 +213,7 @@
         <p class="f-label">식사 여부</p>
         <div class="seg"><label><input type="radio" name="meal" value="예정" checked><span>식사 예정</span></label><label><input type="radio" name="meal" value="안함"><span>식사 안 함</span></label><label><input type="radio" name="meal" value="미정"><span>미정</span></label></div>
       </div>
-      <button class="btn-fill" type="submit">전달하기</button>
+      <button class="btn-dark" type="submit">전달하기</button>
     </form>
   </div>
 </div>
@@ -187,6 +222,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
+<script>document.addEventListener("touchstart",function k(){var v=document.querySelector(".soft video");if(v&&v.paused){var p=v.play();p&&p.catch&&p.catch(function(){})}document.removeEventListener("touchstart",k)},{passive:true});</script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer onload="window.initKakao && initKakao()"></script>
 </body>
 </html>

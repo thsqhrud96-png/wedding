@@ -127,7 +127,7 @@
     function open(i) {
       if (!built) {
         var s = "";
-        for (var k = 1; k <= n; k++) s += '<div class="slide"><img data-src="../../images/gallery/' + pad(k) + '.webp" alt="사진 ' + k + '"></div>';
+        for (var k = 1; k <= n; k++) s += '<div class="slide"><img data-src="../images/gallery/' + pad(k) + '.webp" alt="사진 ' + k + '"></div>';
         track.innerHTML = s; built = true;
       }
       lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); lock(); go(i, false);
