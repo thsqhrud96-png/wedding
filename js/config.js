@@ -61,5 +61,5 @@ window.WEDDING = {
   siteUrl: "https://thsqhrud96-png.github.io/wedding/",
 
   // 방명록·참석여부 저장용 Google Apps Script 웹앱 주소 (README 참고)
-  sheetApi: "",
+  sheetApi: "https://script.google.com/macros/s/AKfycbywIF0ca5OlIRSZgqs_dp6IH3KijHq-OpGFmos7LeA1IYf0r4HHcIqN6I-caxGx_9kM/exec",
 };
