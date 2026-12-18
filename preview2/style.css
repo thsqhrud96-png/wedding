@@ -55,7 +55,8 @@ svg.fill { fill: currentColor; stroke: none; }
 /* Celebrate */
 .celebrate { padding-top: 90px; }
 .soft { margin: 26px -6px 34px; }
-.soft img { width: 100%; -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); }
+.soft video { display: block; width: 100%; height: auto; aspect-ratio: 800 / 506; object-fit: cover; }
+.soft img, .soft video { width: 100%; -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); }
 .big-title { margin: 0 0 22px; font-family: var(--en); font-style: italic; font-weight: 500; font-size: 30px; line-height: 1.1; letter-spacing: .3px; }
 .big-title .script { display: block; font-size: 52px; line-height: 1.1; margin-top: 4px; }
 

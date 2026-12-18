@@ -42,7 +42,7 @@
   <section class="sec celebrate">
     <p class="star fade">✷</p>
     <p class="it-caps fade">CELEBRATE!</p>
-    <figure class="soft fade"><img src="../images/p2/hands.webp" alt="" loading="lazy" width="800" height="506"></figure>
+    <figure class="soft fade"><video src="../video/v-celebrate.mp4" poster="../images/p2/celebrate-poster.jpg" autoplay muted loop playsinline preload="auto" width="800" height="506"></video></figure>
     <h2 class="big-title fade">OUR,<br>WEDDING<span class="script">Party</span></h2>
     <p class="meta fade" id="celebDate">2027.03.28 PM 1:20</p>
   </section>
@@ -210,6 +210,7 @@
 
 <script src="../js/config.js"></script>
 <script src="main.js"></script>
+<script>document.addEventListener("touchstart",function k(){var v=document.querySelector(".soft video");if(v&&v.paused){var p=v.play();p&&p.catch&&p.catch(function(){})}document.removeEventListener("touchstart",k)},{passive:true});</script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer onload="window.initKakao && initKakao()"></script>
 </body>
 </html>
