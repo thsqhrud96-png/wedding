@@ -358,49 +358,6 @@
       else if (!visible) { clearTimeout(timer); clearSubs(); vids(hero).forEach(function (v) { v.pause(); }); }
     }).observe(hero);
 
-    // 벚꽃잎 날리는 효과 (봄)
-    var cv = $("#snow"), ctx = cv.getContext("2d"), petals = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); window.addEventListener("resize", size);
-    var COLORS = ["255,214,224", "255,199,214", "253,226,233", "255,236,240", "247,186,203"];
-    function petal(top) {
-      return { x: Math.random() * (W + 60) - 30, y: top ? -20 - Math.random() * 40 : Math.random() * H,
-        s: Math.random() * 7 + 6, vy: Math.random() * 0.55 + 0.45, vx: Math.random() * 0.4 + 0.15,
-        sw: Math.random() * 6.28, sws: Math.random() * 0.02 + 0.012, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.04,
-        flip: Math.random() * 6.28, vf: Math.random() * 0.05 + 0.02, c: COLORS[(Math.random() * COLORS.length) | 0], o: Math.random() * 0.3 + 0.65 };
-    }
-    for (var i = 0; i < 26; i++) petals.push(petal(false));
-    function draw(p) {
-      ctx.save();
-      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.scale(1, Math.abs(Math.cos(p.flip)) * 0.75 + 0.25);   // 뒤집히며 떨어지는 느낌
-      var s = p.s;
-      ctx.beginPath();                                          // 끝이 살짝 갈라진 벚꽃잎 모양
-      ctx.moveTo(0, s * 0.55);
-      ctx.bezierCurveTo(s * 0.62, s * 0.2, s * 0.5, -s * 0.5, s * 0.14, -s * 0.55);
-      ctx.lineTo(0, -s * 0.38);
-      ctx.lineTo(-s * 0.14, -s * 0.55);
-      ctx.bezierCurveTo(-s * 0.5, -s * 0.5, -s * 0.62, s * 0.2, 0, s * 0.55);
-      var g = ctx.createLinearGradient(0, s * 0.55, 0, -s * 0.55);
-      g.addColorStop(0, "rgba(" + p.c + "," + p.o + ")");
-      g.addColorStop(1, "rgba(255,245,248," + p.o + ")");
-      ctx.fillStyle = g; ctx.fill();
-      ctx.restore();
-    }
-    function frame() {
-      if (visible) {
-        ctx.clearRect(0, 0, W, H);
-        for (var i = 0; i < petals.length; i++) {
-          var p = petals[i];
-          p.sw += p.sws; p.flip += p.vf; p.rot += p.vr;
-          p.y += p.vy; p.x += p.vx + Math.sin(p.sw) * 0.6;
-          if (p.y > H + 20 || p.x > W + 30) petals[i] = petal(true);
-          else draw(p);
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-    if (!window.matchMedia || !matchMedia("(prefers-reduced-motion: reduce)").matches) frame();
   })();
 
   /* ---------- 나타나기 효과 ---------- */
