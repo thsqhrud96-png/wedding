@@ -102,17 +102,49 @@
     for (var i = 1; i <= n; i++)
       h += '<button data-i="' + (i - 1) + '"><img src="../images/gallery/' + pad(i) + '_t.webp" loading="lazy" decoding="async" alt="사진 ' + i + '"></button>';
     g.innerHTML = h;
-    var gc = $("#gCount"), raf;
+    var gc = $("#gCount"), raf, gPrev = $(".g-arr.prev"), gNext = $(".g-arr.next");
+    function stepW() { return g.firstChild.offsetWidth + 8; }
+    function gIdx() { return Math.min(n - 1, Math.round(g.scrollLeft / stepW())); }
+    function gState() {
+      var i = gIdx();
+      gc.textContent = (i + 1) + " / " + n;
+      gPrev.disabled = i <= 0; gNext.disabled = i >= n - 1;
+    }
     g.addEventListener("scroll", function () {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () {
-        var w = g.firstChild.offsetWidth + 8;
-        gc.textContent = (Math.min(n - 1, Math.round(g.scrollLeft / w)) + 1) + " / " + n;
-      });
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(gState);
     }, { passive: true });
-    g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) open(+b.dataset.i); });
+    gState();
+    function gTo(i) { i = Math.max(0, Math.min(n - 1, i)); g.scrollTo({ left: i * stepW(), behavior: "smooth" }); }
+    gPrev.addEventListener("click", function () { gTo(gIdx() - 1); });
+    gNext.addEventListener("click", function () { gTo(gIdx() + 1); });
+    // PC: 마우스로 끌어서 넘기기
+    var mx = 0, ms = 0, mdown = false, moved = false;
+    g.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      mdown = true; moved = false; mx = e.clientX; ms = g.scrollLeft; e.preventDefault();
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!mdown) return;
+      var d = e.clientX - mx;
+      if (!moved && Math.abs(d) > 5) { moved = true; g.classList.add("dragging"); }
+      if (moved) g.scrollLeft = ms - d;
+    });
+    window.addEventListener("mouseup", function (e) {
+      if (!mdown) return; mdown = false;
+      if (!moved) return;
+      var d = e.clientX - mx, base = Math.round(ms / stepW());
+      g.classList.remove("dragging");
+      gTo(Math.abs(d) > 40 ? base + (d < 0 ? 1 : -1) : base);
+    });
+    g.addEventListener("click", function (e) {
+      if (moved) { moved = false; return; }
+      var b = e.target.closest("button"); if (b) open(+b.dataset.i);
+    });
 
     var lb = $("#lightbox"), track = $("#lbTrack"), cnt = $("#lbCount"), cur = 0, built = false;
+    var lbPrev = $(".lb-arr.prev"), lbNext = $(".lb-arr.next");
+    lbPrev.addEventListener("click", function () { go(cur - 1); });
+    lbNext.addEventListener("click", function () { go(cur + 1); });
     function load(i) {
       var s = track.children[i]; if (!s) return;
       var img = s.querySelector("img");
@@ -123,6 +155,7 @@
       track.style.transition = anim === false ? "none" : "";
       track.style.transform = "translate3d(" + (-cur * 100) + "%,0,0)";
       cnt.textContent = (cur + 1) + " / " + n;
+      lbPrev.disabled = cur <= 0; lbNext.disabled = cur >= n - 1;
       load(cur); load(cur + 1); load(cur - 1);
     }
     function open(i) {
@@ -141,7 +174,7 @@
     });
     var sx = 0, sy = 0, dx = 0, drag = false, horiz = null;
     lb.addEventListener("touchstart", function (e) {
-      if (e.touches.length > 1) return;
+      if (e.touches.length > 1 || e.target.closest(".lb-arr, .lb-close")) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; drag = true; horiz = null;
       track.style.transition = "none";
     }, { passive: true });
