@@ -51,8 +51,8 @@ window.WEDDING = {
   // 카카오페이 송금 링크 (각 계좌에 kakaopay: "https://qr.kakaopay.com/..." 추가하면 버튼 생김)
   showKakaoPay: false,
 
-  // 갤러리 사진 수 (images/gallery/01.webp ~ 25.webp, 썸네일은 01_t.webp ...)
-  galleryCount: 25,
+  // 갤러리 사진 수 (images/gallery/01.webp ~ 24.webp, 썸네일은 01_t.webp ...)
+  galleryCount: 24,
 
   // 카카오 JavaScript 키 (developers.kakao.com 에서 발급, 비어 있으면 링크 복사로 대체)
   kakaoKey: "f58b426102ec95363ac0f6975e98b49a",

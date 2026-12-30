@@ -330,7 +330,7 @@
         content: {
           title: C.groom.name + " ♥ " + C.bride.name + " 결혼합니다",
           description: dateKo + "\n" + C.venue.name,
-          imageUrl: base + "images/kakao.jpg", imageWidth: 800, imageHeight: 800,
+          imageUrl: base + "images/kakao-cover.jpg", imageWidth: 800, imageHeight: 800,
           link: { mobileWebUrl: base, webUrl: base },
         },
         buttons: [{ title: "청첩장 보기", link: { mobileWebUrl: base, webUrl: base } }],
