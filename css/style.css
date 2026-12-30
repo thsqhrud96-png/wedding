@@ -251,3 +251,10 @@ svg.fill { fill: currentColor; stroke: none; }
 @media (hover: hover) and (pointer: fine) { .g-arr { display: flex; } }
 .g-arr svg, .lb-arr svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lb-arr svg { width: 22px; height: 22px; }
+
+/* 첫 화면 일시 (크게, 한눈에) */
+.cover-when { padding: 22px 16px 6px; text-align: center; }
+.cover-when p { margin: 0; }
+.cw-date { font-family: var(--en); font-weight: 500; font-size: 44px; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; line-height: 1.1; letter-spacing: 1px; color: var(--ink); }
+.cw-time { margin-top: 10px !important; font-size: 19px; font-weight: 500; color: var(--ink); letter-spacing: .2px; }
+.cw-place { margin-top: 6px !important; font-size: 14.5px; font-weight: 400; color: var(--sub); }

@@ -58,8 +58,8 @@
   var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DAYEN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var h12 = (D.hour % 12) || 12, ap = D.hour < 12 ? "AM" : "PM";
-  $("#coverDate").textContent = D.year + "." + pad(D.month) + "." + pad(D.day);
-  $("#coverTime").textContent = DAYEN[wedding.getDay()].slice(0, 3).toUpperCase() + " " + h12 + ":" + pad(D.minute) + ap;
+  $("#coverDate").textContent = D.year + ". " + D.month + ". " + D.day;
+  $("#coverTime").textContent = dayName + "요일 " + ampm(D.hour, D.minute);
   $("#celebDate").textContent = D.year + "." + pad(D.month) + "." + pad(D.day) + " " + ap + " " + h12 + ":" + pad(D.minute);
   $("#monthName").textContent = MON[D.month - 1] + ".";
   $("#calHead").textContent = DAYEN[wedding.getDay()] + ", " + MON[D.month - 1] + " " + D.day + ", " + D.year;
