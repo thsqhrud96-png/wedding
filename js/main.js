@@ -70,7 +70,7 @@
     function set(t) {
       if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
       btns.forEach(function (b) { b.classList.toggle("on", b.dataset.themeSet === t); });
-      try { localStorage.setItem("theme3", t); } catch (e) {}
+      try { localStorage.setItem("theme4", t); } catch (e) {}
       var mc = document.querySelector("meta[name=theme-color]"); if (mc) mc.content = t === "dark" ? "#121212" : "#ffffff";
     }
     btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.themeSet); }); });
