@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Mrs+Saint+Delafield&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="../images/p2/p3-poster-b.jpg">
-<link rel="stylesheet" href="style.css?v=1231a">
+<link rel="stylesheet" href="style.css?v=1231b">
 <script>(function(){var t="light";try{t=localStorage.getItem("theme4")||"light"}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 </head>
 <body>
@@ -78,6 +78,15 @@
     </div>
   </section>
 
+  <!-- 계좌 -->
+  <section class="sec gift">
+    <h2 class="it-title fade">WEDDING GIFT</h2>
+    <div class="tabs fade" role="tablist">
+      <button class="on" data-tab="groom">신랑측에게</button><button data-tab="bride">신부측에게</button>
+    </div>
+    <div class="acc-rows fade" id="accRows"></div>
+  </section>
+
   <!-- 갤러리 -->
   <section class="sec gallery-sec">
     <h2 class="it-title fade">WEDDING GALLERY</h2>
@@ -128,15 +137,6 @@
       <dd>일반 30, 31, 100, 331<br>간선 302, 303, 320, 333, 343, 345, 350, 360, 422, N13, N37<br>지선 3322, 3420<br>직행 500-1, 500-1A, 1009, 1112, 1117, 1650, 3302, 4305, G2100, G6009</dd>
       <dt>자가용</dt><dd>네비게이션: 송파구 송파대로 155<br>주차: 연회장 입구에서 주차권 수령 (2시간 무료)</dd>
     </dl>
-  </section>
-
-  <!-- 계좌 -->
-  <section class="sec gift">
-    <h2 class="it-title fade">WEDDING GIFT</h2>
-    <div class="tabs fade" role="tablist">
-      <button class="on" data-tab="groom">신랑측에게</button><button data-tab="bride">신부측에게</button>
-    </div>
-    <div class="acc-rows fade" id="accRows"></div>
   </section>
 
   <!-- 참석 여부 -->
@@ -218,8 +218,8 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="../js/config.js?v=1231a"></script>
-<script src="main.js?v=1231a"></script>
+<script src="../js/config.js?v=1231b"></script>
+<script src="main.js?v=1231b"></script>
 <script>document.addEventListener("touchstart",function k(){var v=document.querySelector(".soft video");if(v&&v.paused){var p=v.play();p&&p.catch&&p.catch(function(){})}document.removeEventListener("touchstart",k)},{passive:true});</script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer onload="window.initKakao && initKakao()"></script>
 </body>

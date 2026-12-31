@@ -26,6 +26,7 @@ svg.fill { fill: currentColor; stroke: none; }
 
 .script { font-family: var(--script); font-weight: 400; }
 .sec { padding: 80px 28px; text-align: center; }
+.greeting + .gift { padding-top: 24px; }
 .it-title { margin: 0 0 30px; font-family: var(--en); font-style: italic; font-weight: 500; font-size: 22px; letter-spacing: .5px; }
 .it-caps { font-family: var(--en); font-style: italic; font-weight: 500; font-size: 18px; letter-spacing: .5px; }
 .star { font-size: 18px; line-height: 1; margin-bottom: 8px; }
